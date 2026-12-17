@@ -311,7 +311,7 @@ body.cardsview .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax
   <section class="controls" aria-label="Filtros">
     <div class="control"><label for="department">Departamento</label><select id="department"></select></div>
     <div class="control" style="min-width:200px"><label for="pointFilter">Punto</label><select id="pointFilter"></select></div>
-    <div class="control ctl-person" style="min-width:210px"><label for="person">Mi participación</label><select id="person" title="Inventarios donde aparece como Colaborador o como Apoyo"></select></div>
+    <div class="control ctl-person" style="min-width:210px"><label for="person">Mi participación</label><select id="person" title="Inventarios donde aparece como Responsable o como Apoyo"></select></div>
     <div class="control" style="min-width:330px"><label for="dateFrom">Calendario</label><div class="cal-row"><input type="date" id="dateFrom" aria-label="Desde" title="Desde"><span>→</span><input type="date" id="dateTo" aria-label="Hasta" title="Hasta"><label class="chk"><input type="checkbox" id="noDate"> Sin fecha</label></div></div>
     <div class="control" style="min-width:170px"><label for="statusFilter">Estado</label><select id="statusFilter"></select></div>
     <div class="control" style="min-width:170px"><label for="funcFilter">Funcionario</label><select id="funcFilter"><option value="__ALL__">Todos</option><option>Javier</option><option>Abigaid</option><option value="__NONE__">Sin asignar</option></select></div>
@@ -325,12 +325,11 @@ body.cardsview .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax
   </section>
   <section class="kpis k3" aria-label="Indicadores">
     <div class="kpi"><span class="label">Inventarios</span><span class="value" id="invCount">—</span><span class="sub">según la vista seleccionada</span></div>
-    <div class="kpi kpi-states"><span class="label">Total de todos los estados</span><span class="value" id="stateTotal">—</span><div class="state-chips" id="stateChips"></div><span class="sub">no cambia con los filtros</span></div>
-    <div class="kpi"><span class="label">Exactitud promedio</span><span class="value" id="accuracy">—</span><span class="sub" id="accuracySub">sin valorizados</span></div>
+    <div class="kpi kpi-states"><span class="label">Total de todos los estados</span><span class="value" id="stateTotal">—</span><div class="state-chips" id="stateChips"></div><span class="sub">según la vista seleccionada</span></div>
+    <div class="kpi"><span class="label">Exactitud promedio</span><span class="value" id="accuracy">—</span><span class="sub" id="accuracySub">sin ítems</span></div>
   </section>
-  <section class="kpis" aria-label="Totales" style="margin-top:-6px;grid-template-columns:repeat(2,minmax(140px,1fr))">
-    <div class="kpi"><span class="label">Total a Inventariar</span><span class="value" id="totIni">—</span><span class="sub" id="totIniSub">suma de valorizados iniciales</span></div>
-    <div class="kpi"><span class="label">Total inventariado</span><span class="value" id="totFin">—</span><span class="sub" id="totFinSub">suma de valorizados finales</span></div>
+  <section class="kpis k3" aria-label="Totales" style="margin-top:-6px">
+    <div class="kpi"><span class="label">Total a Inventariar</span><span class="value" id="totIni">—</span><span class="sub" id="totIniSub">suma del valorizado estimado</span></div>
   </section>
   <section class="kpis k4" aria-label="Resumen de diferencias" style="margin-top:-6px">
     <div class="kpi"><span class="label">Diferencia neta (sobrantes − faltantes)</span><span class="value" id="difNet">—</span><span class="sub" id="difNetSub">sin valorizados</span></div>
@@ -344,7 +343,7 @@ body.cardsview .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax
     <div class="card-head"><h2 id="personTitle">Resumen</h2><div class="legend" id="personChips"></div><div class="head-btns"><button type="button" class="mini" id="pExcel">⬇ Excel</button><button type="button" class="mini" id="pPrint">🖨 Imprimir / PDF</button></div></div>
     <div class="print-only" id="printStamp"></div>
     <div class="person-scroll" id="personList"></div>
-    <div class="person-note">Incluye los inventarios donde aparece como Colaborador o como Apoyo, respetando los demás filtros activos (calendario, departamento, estado…).</div>
+    <div class="person-note">Incluye los inventarios donde aparece como Responsable o como Apoyo, respetando los demás filtros activos (calendario, departamento, estado…).</div>
   </section>
   <section class="card">
     <div class="card-head"><h2 id="resultTitle">Cronograma completo</h2><div class="legend" id="legend"></div><div class="qd"><button type="button" data-q="today">Hoy</button><button type="button" data-q="week">Esta semana</button><button type="button" data-q="month">Este mes</button></div><div class="head-btns"><button type="button" class="mini" id="viewToggle">☰ Vista: Tabla</button></div></div>
@@ -365,7 +364,7 @@ body.cardsview .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax
   <div class="control"><label for="fState">Estado</label><select id="fState"></select></div>
   <div class="control"><label for="fDate">Fecha</label><input type="date" id="fDate"></div>
   <div class="control"><label for="fDept">Departamento</label><input id="fDept" list="deptList"></div>
-  <div class="control"><label for="fCollab">Colaborador</label><input id="fCollab" list="collabList"></div>
+  <div class="control"><label for="fCollab">Responsable</label><input id="fCollab" list="collabList"></div>
   <div class="control"><label for="fSupport">Apoyo (otros colaboradores que acompañan)</label><input id="fSupport" placeholder="Ej.: Juan, María"></div>
   <div class="control"><label for="fPoint">Punto</label><input id="fPoint" required></div>
   <div class="control"><label for="fVolume">Volumen de inventario</label><input id="fVolume" list="volOpts" placeholder="Bajo, Medio o Alto"></div>
@@ -444,14 +443,14 @@ function renderPerson(rows) {
   items.forEach(x => { const k = x.r.status || 'Sin estado'; counts[k] = (counts[k] || 0) + 1; });
   PERSON_ITEMS = items;
   document.getElementById('personTitle').textContent = 'Resumen de ' + p;
-  document.getElementById('personChips').innerHTML = `<span class="pchip"><b>${items.length}</b> inventarios</span><span class="pchip"><b>${nc}</b> como colaborador</span><span class="pchip"><b>${ns}</b> como apoyo</span>` +
+  document.getElementById('personChips').innerHTML = `<span class="pchip"><b>${items.length}</b> inventarios</span><span class="pchip"><b>${nc}</b> como responsable</span><span class="pchip"><b>${ns}</b> como apoyo</span>` +
     Object.keys(counts).map(k => `<span class="pchip"><i style="background:${COLORS[k] || '#9aa5b1'}"></i>${esc(k)} <b>${counts[k]}</b></span>`).join('');
   const list = document.getElementById('personList');
   if (!items.length) { list.innerHTML = '<div class="empty">No hay inventarios de esta persona con los filtros actuales.</div>'; return; }
   list.innerHTML = '<table class="ptable"><thead><tr><th>Fecha</th><th>Día</th><th>Departamento</th><th>Punto</th><th>Rol</th><th>Con</th><th>Estado</th><th>Volumen</th></tr></thead><tbody>' + items.map(x => {
     const r = x.r, n = nameKey(p), sup = supportNames(r);
     const others = x.c ? sup : [r.collaborator, ...sup.filter(v => nameKey(v) !== n)];
-    const role = x.c && x.s ? '<span class="rb cs">Colaborador + Apoyo</span>' : x.c ? '<span class="rb c">Colaborador</span>' : '<span class="rb s">Apoyo</span>';
+    const role = x.c && x.s ? '<span class="rb cs">Responsable + Apoyo</span>' : x.c ? '<span class="rb c">Responsable</span>' : '<span class="rb s">Apoyo</span>';
     return `<tr><td data-label="Fecha">${r.date ? fmtDate.format(dateFromIso(r.date)) : '<span class="muted">Sin fecha</span>'}</td><td data-label="Día">${esc(r.day || '')}</td><td data-label="Departamento">${esc(r.department)}</td><td data-label="Punto">${esc(r.point)}</td><td data-label="Rol">${role}</td><td data-label="Con">${esc(others.filter(Boolean).join(', ') || '—')}</td><td data-label="Estado"><i class="sdot" style="background:${COLORS[r.status] || '#9aa5b1'}"></i>${esc(r.status)}</td><td data-label="Volumen">${esc(r.volume || '')}</td></tr>`;
   }).join('') + '</tbody></table>';
 }
@@ -499,8 +498,8 @@ function filtered() {
 function renderHead() {
   const dates = DATA.dates;
   document.querySelector('#gantt thead').innerHTML = `<tr>
-    <th class="fixed fixed-1">ID</th><th class="fixed fixed-2">Departamento</th><th class="fixed fixed-3">Colaborador</th><th class="fixed fixed-4">Apoyo</th><th class="fixed fixed-5">Punto</th><th class="vol">📦 Volumen de inventario</th><th>Fecha</th><th>Estado</th><th>Observaciones</th>
-    <th class="narrow">Acta de entrega</th><th>Conciliación</th><th>Funcionario</th><th>Valorizado inicial</th><th>Valorizado final</th><th>Exactitud %</th>
+    <th class="fixed fixed-1">ID</th><th class="fixed fixed-2">Departamento</th><th class="fixed fixed-3">Responsable</th><th class="fixed fixed-4">Apoyo</th><th class="fixed fixed-5">Punto</th><th class="vol">📦 Volumen de inventario</th><th>Fecha</th><th>Estado</th><th>Observaciones</th>
+    <th class="narrow">Acta de entrega</th><th>Conciliación</th><th>Funcionario</th><th>Valorizado estimado</th><th>Valorizado final</th><th>Exactitud %</th>
   </tr>`;
 }
 function render() {
@@ -532,7 +531,7 @@ function render() {
 // (o llega uno nuevo en los datos), aparece solo y entra en la suma.
 function renderStateTotals() {
   const counts = {};
-  DATA.records.forEach(r => { const s = r.status || 'Sin estado'; counts[s] = (counts[s] || 0) + 1; });
+  filtered().forEach(r => { const s = r.status || 'Sin estado'; counts[s] = (counts[s] || 0) + 1; });
   const names = [...STATES, ...Object.keys(counts).filter(n => !STATES.includes(n))];
   const total = names.reduce((a, n) => a + (counts[n] || 0), 0);
   document.getElementById('stateTotal').textContent = total;
@@ -552,7 +551,7 @@ function parseWorkbook(buffer, filename, opts = {}) {
   if (!rows.length) throw new Error('El archivo no contiene filas.');
   const headers=rows[0].map(normalize);
   const idx=(...names)=>{ for(const n of names){const i=headers.indexOf(normalize(n)); if(i>=0) return i;} return -1; };
-  const cDate=idx('Fecha'), cDay=idx('Día','Dia'), cDept=idx('Departamento'), cCollab=idx('Funcionario/Colaborador','Colaborador','Funcionario'), cPoint=idx('Punto'), cStatus=idx('Estado'), cNote=idx('Observación','Observacion'), cConc=idx('Conciliación','Conciliacion'), cVi=idx('Valorizado inicial'), cVf=idx('Valorizado final'), cFn=idx('Funcionario conciliación','Funcionario conciliacion'), cActa=idx('Acta de entrega','Acta'), cSup=idx('Apoyo','Apoyos'), cVol=idx('Volumen de inventario','Volumen');
+  const cDate=idx('Fecha'), cDay=idx('Día','Dia'), cDept=idx('Departamento'), cCollab=idx('Responsable','Funcionario/Colaborador','Colaborador','Funcionario'), cPoint=idx('Punto'), cStatus=idx('Estado'), cNote=idx('Observación','Observacion'), cConc=idx('Conciliación','Conciliacion'), cVi=idx('Valorizado estimado','Valorizado inicial'), cVf=idx('Valorizado final'), cFn=idx('Funcionario conciliación','Funcionario conciliacion'), cActa=idx('Acta de entrega','Acta'), cSup=idx('Apoyo','Apoyos'), cVol=idx('Volumen de inventario','Volumen'), cIi=idx('Items inicial','Ithems inicial','Items iniciales','Item inicial'), cIf=idx('Items final','Ithems final','Items finales','Item final');
   if(cDate<0 || cCollab<0 || cPoint<0) throw new Error('Faltan columnas requeridas: Fecha, Funcionario/Colaborador o Punto.');
   const records=rows.slice(1).filter(row=>row.some(v=>String(v??'').trim()!=='')).map((row,i)=>{
     const rawDate=row[cDate], date=toIso(rawDate), rawStatus=cStatus>=0?String(row[cStatus]??'').trim():'';
@@ -560,7 +559,7 @@ function parseWorkbook(buffer, filename, opts = {}) {
     const point=String(row[cPoint]??'').trim() || 'Sin punto';
     const dept=cDept>=0 && String(row[cDept]??'').trim() ? String(row[cDept]).trim() : departmentFor(point);
     let note=cNote>=0 ? cleanSup(row[cNote]) : ''; if(!date && !note && typeof rawDate==='string' && rawDate.trim()) note=rawDate.trim();
-    return {id:i+1,date,rawDate:(!date && rawDate!=null && String(rawDate).trim()!=='') ? String(rawDate).trim() : '',day:date?DAYS[dateFromIso(date).getUTCDay()]:String(row[cDay]??'').trim(),department:dept,collaborator:String(row[cCollab]??'').trim()||'Sin asignar',point,status,note,acta:cActa>=0&&['si','x','true','1','yes','verdadero'].includes(normalize(row[cActa])),conc:cConc>=0&&['si','x','true','1','yes','verdadero'].includes(normalize(row[cConc])),vi:cVi>=0?numOrNull(row[cVi]):null,vf:cVf>=0?numOrNull(row[cVf]):null,support:cSup>=0?cleanSup(row[cSup]):'',volume:cVol>=0?String(row[cVol]??'').trim():'',func:cFn>=0?(['Javier','Abigaid'].find(x=>normalize(x)===normalize(row[cFn]))||''):''};
+    return {id:i+1,date,rawDate:(!date && rawDate!=null && String(rawDate).trim()!=='') ? String(rawDate).trim() : '',day:date?DAYS[dateFromIso(date).getUTCDay()]:String(row[cDay]??'').trim(),department:dept,collaborator:String(row[cCollab]??'').trim()||'Sin asignar',point,status,note,acta:cActa>=0&&['si','x','true','1','yes','verdadero'].includes(normalize(row[cActa])),conc:cConc>=0&&['si','x','true','1','yes','verdadero'].includes(normalize(row[cConc])),vi:cVi>=0?numOrNull(row[cVi]):null,vf:cVf>=0?numOrNull(row[cVf]):null,itemsIni:cIi>=0?numOrNull(row[cIi]):null,itemsFin:cIf>=0?numOrNull(row[cIf]):null,support:cSup>=0?cleanSup(row[cSup]):'',volume:cVol>=0?String(row[cVol]??'').trim():'',func:cFn>=0?(['Javier','Abigaid'].find(x=>normalize(x)===normalize(row[cFn]))||''):''};
   });
   const keep={d:deptEl.value,p:pointEl.value};
   DATA=rebuildData(records); if(!LIVE) save(); rebuildOptions();
@@ -621,17 +620,16 @@ function fillMonths() {
   [dateFromEl, dateToEl].forEach(el => { if (mn) { el.min = mn; el.max = mx; } else { el.removeAttribute('min'); el.removeAttribute('max'); } });
   fillPersons();
 }
-function calc(r) { const vi = r.vi, vf = r.vf; if (vi == null || vf == null || vi === 0) return null; const dif = vf - vi, pct = dif / vi * 100; return {dif, pct, acc: Math.max(0, 100 - Math.abs(pct))}; }
+function calc(r) { const a = r.itemsIni, b = r.itemsFin; if (a == null || b == null || a === 0) return null; const dif = b - a, pct = dif / a * 100; return {dif, pct, acc: Math.max(0, 100 - Math.abs(pct))}; }
 const fmtPct = n => n.toFixed(2).replace('.', ',') + '%';
 const fmtMoney = n => '$ ' + fmtAcc(n);
-const difHtml = c => c ? `<span class="${c.pct < 0 ? 'neg' : c.pct > 0 ? 'pos' : ''}" title="Diferencia: ${fmtMoney(c.dif)}">${c.pct > 0 ? '+' : ''}${fmtPct(c.pct)}</span>` : '<span class="muted">—</span>';
-const exaHtml = c => c ? `<b title="Diferencia: ${c.pct > 0 ? '+' : ''}${fmtPct(c.pct)} (${fmtMoney(c.dif)})">${fmtPct(c.acc)}</b>` : '<span class="muted">—</span>';
+const difHtml = c => c ? `<span class="${c.pct < 0 ? 'neg' : c.pct > 0 ? 'pos' : ''}" title="Diferencia: ${c.dif} ítems">${c.pct > 0 ? '+' : ''}${fmtPct(c.pct)}</span>` : '<span class="muted">—</span>';
+const exaHtml = c => c ? `<b title="Diferencia: ${c.pct > 0 ? '+' : ''}${fmtPct(c.pct)} (${c.dif > 0 ? '+' : ''}${c.dif} ítems)">${fmtPct(c.acc)}</b>` : '<span class="muted">—</span>';
 function calcCells(r) { const c = calc(r);
   return `<td class="inl"><input type="checkbox" class="f-acta" ${r.acta ? 'checked' : ''} aria-label="Acta de entrega"></td><td class="inl"><input type="checkbox" class="f-conc" ${r.conc ? 'checked' : ''} aria-label="Conciliado"></td><td class="inl"><select class="f-func"><option value="">—</option><option${r.func === 'Javier' ? ' selected' : ''}>Javier</option><option${r.func === 'Abigaid' ? ' selected' : ''}>Abigaid</option></select></td><td class="inl"><span class="money"><i>$</i><input type="text" inputmode="decimal" class="f-vi" value="${fmtAcc(r.vi)}" placeholder="0"></span></td><td class="inl"><span class="money"><i>$</i><input type="text" inputmode="decimal" class="f-vf" value="${fmtAcc(r.vf)}" placeholder="0"></span></td><td class="inl exa">${exaHtml(c)}</td>`; }
 function updateDiffs() {
   { const all = filtered(), vis = all.filter(r => r.vi != null), vfs = all.filter(r => r.vf != null), sm = (a, k) => a.reduce((x, r) => x + r[k], 0), st = (id, v) => document.getElementById(id).textContent = v;
-    st('totIni', vis.length ? fmtMoney(sm(vis, 'vi')) : '—'); st('totIniSub', vis.length ? `${vis.length} inventarios · suma de valorizados iniciales` : 'suma de valorizados iniciales');
-    st('totFin', vfs.length ? fmtMoney(sm(vfs, 'vf')) : '—'); st('totFinSub', vfs.length ? `${vfs.length} inventarios · suma de valorizados finales` : 'suma de valorizados finales'); }
+    st('totIni', vis.length ? fmtMoney(sm(vis, 'vi')) : '—'); st('totIniSub', vis.length ? `${vis.length} inventarios · suma del valorizado estimado` : 'suma del valorizado estimado');  }
   const rows = filtered().filter(r => r.vi != null && r.vf != null), difs = rows.map(r => r.vf - r.vi);
   const falt = difs.filter(d => d < 0), sobr = difs.filter(d => d > 0), sum = a => a.reduce((x, y) => x + y, 0);
   const set = (id, v) => document.getElementById(id).textContent = v;
@@ -645,8 +643,8 @@ function updateAcc() {
   updateDiffs();
   const rows = filtered().filter(r => calc(r)); const cs = rows.map(calc);
   document.getElementById('accuracy').textContent = cs.length ? fmtPct(cs.reduce((a, c) => a + c.acc, 0) / cs.length) : '—';
-  const base = rows.reduce((a, r) => a + Math.abs(r.vi), 0), err = cs.reduce((a, c) => a + Math.abs(c.dif), 0);
-  document.getElementById('accuracySub').textContent = cs.length ? `${cs.length} con valorizado · ponderada ${fmtPct(Math.max(0, 100 - err / base * 100))}` : 'sin valorizados';
+  const base = rows.reduce((a, r) => a + Math.abs(r.itemsIni), 0), err = cs.reduce((a, c) => a + Math.abs(c.dif), 0);
+  document.getElementById('accuracySub').textContent = cs.length ? `${cs.length} con ítems · ponderada ${fmtPct(Math.max(0, 100 - err / base * 100))}` : 'sin ítems';
 }
 document.querySelector('#gantt tbody').addEventListener('input', e => {
   if (LIVE) return;
@@ -790,7 +788,7 @@ const addDays = (iso, n) => { const d = dateFromIso(iso); d.setUTCDate(d.getUTCD
 const weekStart = iso => addDays(iso, -((dateFromIso(iso).getUTCDay() + 6) % 7));
 const fmtD = iso => iso ? fmtDate.format(dateFromIso(iso)) : '';
 const rowFlag = r => !r.date ? '' : r.date === todayIso() ? ' today' : (r.date < todayIso() && r.status === 'Programado' ? ' overdue' : '');
-const roleText = x => x.c && x.s ? 'Colaborador + Apoyo' : x.c ? 'Colaborador' : 'Apoyo';
+const roleText = x => x.c && x.s ? 'Responsable + Apoyo' : x.c ? 'Responsable' : 'Apoyo';
 const othersText = (p, x) => { const k = nameKey(p), sup = supportNames(x.r); return (x.c ? sup : [x.r.collaborator, ...sup.filter(v => nameKey(v) !== k)]).filter(Boolean).join(', '); };
 const labelOf = k => PERSON_LABELS.get(k) || nameLabel(k);
 
@@ -829,8 +827,8 @@ function computeInsights() {
   DATA.records.forEach(r => {
     if (!r.date || r.status === 'Cancelado') return;
     const roles = new Map(), k0 = nameKey(r.collaborator);
-    if (k0 && k0 !== 'sin asignar') roles.set(k0, 'Colaborador');
-    supportNames(r).forEach(n => { const k = nameKey(n); if (k && k !== 'sin asignar') roles.set(k, roles.has(k) ? 'Colaborador + Apoyo' : 'Apoyo'); });
+    if (k0 && k0 !== 'sin asignar') roles.set(k0, 'Responsable');
+    supportNames(r).forEach(n => { const k = nameKey(n); if (k && k !== 'sin asignar') roles.set(k, roles.has(k) ? 'Responsable + Apoyo' : 'Apoyo'); });
     roles.forEach((role, k) => {
       if (pk && k !== pk) return;
       const a = k + '|' + r.date; if (!per.has(a)) per.set(a, {k, date: r.date, items: []}); per.get(a).items.push({r, role});
@@ -914,7 +912,7 @@ applyView();
 function renderCards(rows) {
   L('cards').innerHTML = rows.map(r => {
     const c = calc(r), sup = cleanSup(r.support), note = cleanSup(r.note), row = (k, v) => v ? `<div class="g-row"><span>${k}</span><b>${esc(v)}</b></div>` : '';
-    return `<article class="gcard${rowFlag(r)}" data-id="${r.id}" style="--sc:${COLORS[r.status] || '#9aa5b1'}"><div class="g-top"><span class="g-date">${r.date ? esc(fmtD(r.date)) + ' · ' + esc(r.day || '') : 'Sin fecha'}</span><span class="g-st">${esc(r.status)}</span></div><div class="g-point">${esc(r.point)}</div><div class="g-dept">${esc(r.department)}</div>${row('Colaborador', r.collaborator)}${row('Apoyo', sup)}${row('Volumen', r.volume)}${row('Observación', note)}${row('Exactitud', c ? fmtPct(c.acc) : '')}</article>`;
+    return `<article class="gcard${rowFlag(r)}" data-id="${r.id}" style="--sc:${COLORS[r.status] || '#9aa5b1'}"><div class="g-top"><span class="g-date">${r.date ? esc(fmtD(r.date)) + ' · ' + esc(r.day || '') : 'Sin fecha'}</span><span class="g-st">${esc(r.status)}</span></div><div class="g-point">${esc(r.point)}</div><div class="g-dept">${esc(r.department)}</div>${row('Responsable', r.collaborator)}${row('Apoyo', sup)}${row('Volumen', r.volume)}${row('Observación', note)}${row('Exactitud', c ? fmtPct(c.acc) : '')}</article>`;
   }).join('');
 }
 
@@ -950,7 +948,7 @@ document.addEventListener('keydown', e => { if (e.altKey && e.shiftKey && e.key.
 { let taps = 0, tm; document.querySelector('.hero h1').addEventListener('click', () => { taps++; clearTimeout(tm); tm = setTimeout(() => taps = 0, 1500); if (taps >= 5) { taps = 0; toggleAdmin(); } }); }
 
 $('exportBtn').onclick = () => {
-  const rows = DATA.records.map(r => ({'Fecha': r.date ? dateFromIso(r.date) : '', 'Día': r.day, 'Departamento': r.department, 'Funcionario/Colaborador': r.collaborator, 'Apoyo': r.support || '', 'Punto': r.point, 'Volumen de inventario': r.volume || '', 'Estado': r.status, 'Observación': r.note, 'Acta de entrega': r.acta ? 'Sí' : 'No', 'Conciliación': r.conc ? 'Sí' : 'No', 'Funcionario conciliación': r.func || '', 'Valorizado inicial': r.vi ?? '', 'Valorizado final': r.vf ?? '', 'Exactitud %': (c => c ? +c.acc.toFixed(2) : '')(calc(r))}));
+  const rows = DATA.records.map(r => ({'Fecha': r.date ? dateFromIso(r.date) : '', 'Día': r.day, 'Departamento': r.department, 'Responsable': r.collaborator, 'Apoyo': r.support || '', 'Punto': r.point, 'Volumen de inventario': r.volume || '', 'Estado': r.status, 'Observación': r.note, 'Acta de entrega': r.acta ? 'Sí' : 'No', 'Conciliación': r.conc ? 'Sí' : 'No', 'Funcionario conciliación': r.func || '', 'Valorizado estimado': r.vi ?? '', 'Valorizado final': r.vf ?? '', 'Items inicial': r.itemsIni ?? '', 'Items final': r.itemsFin ?? '', 'Exactitud %': (c => c ? +c.acc.toFixed(2) : '')(calc(r))}));
   const ws = XLSX.utils.json_to_sheet(rows, {cellDates:true}); ws['!cols']=[{wch:12},{wch:11},{wch:18},{wch:24},{wch:24},{wch:30},{wch:22},{wch:12},{wch:30},{wch:14},{wch:13},{wch:20},{wch:20},{wch:20},{wch:12}];
   const ACC = '_("$"* #,##0_);_("$"* (#,##0);_("$"* "-"??_);_(@_)';
   for (let i = 2; i <= rows.length + 1; i++) { ['M','N'].forEach(c => { if (ws[c+i] && ws[c+i].t === 'n') ws[c+i].z = ACC; }); ['O'].forEach(c => { if (ws[c+i] && ws[c+i].t === 'n') ws[c+i].z = '0.00"%"'; }); }
