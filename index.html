@@ -282,7 +282,6 @@ body.cardsview .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax
 .gcard.today{box-shadow:0 0 0 2px #27a8ff}body.admin .gcard.overdue{box-shadow:0 0 0 2px #ff8585}
 .g-top{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:#475467}
 .g-st{padding:1px 9px;border-radius:999px;background:#eef4fc;color:#0b2a6b}
-.vta{white-space:nowrap;text-align:center}.vta span{display:inline-block;padding:2px 10px;border-radius:99px;background:#eef2ff;border:1px solid #bcc8f5;color:#2b3a8c;font-size:12px;font-weight:700}
 .g-point{font-size:16px;font-weight:800;margin-top:6px}.g-dept{font-size:12px;color:#667085;margin-bottom:6px}
 .g-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0;border-top:1px dashed #e3ebf5}
 .g-row span{color:#667085}.g-row b{text-align:right}
@@ -335,8 +334,7 @@ body.cardsview .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax
 <div class="control" style="min-width:330px"><label for="dateFrom">Calendario</label><div class="cal-row"><input type="date" id="dateFrom" aria-label="Desde" title="Desde"><span>→</span><input type="date" id="dateTo" aria-label="Hasta" title="Hasta"><label class="chk"><input type="checkbox" id="noDate"> Sin fecha</label></div></div>
     <div class="control" style="min-width:170px"><label for="statusFilter">Estado</label><select id="statusFilter"></select></div>
     <div class="control" style="min-width:170px"><label for="funcFilter">Funcionario</label><select id="funcFilter"><option value="__ALL__">Todos</option><option>Javier</option><option>Abigaid</option><option value="__NONE__">Sin asignar</option></select></div>
-    <div class="control" style="min-width:170px"><label for="vueltaFilter">Vueltas</label><select id="vueltaFilter"><option value="">Todas</option></select></div>
-<div class="control" style="min-width:170px"><label for="volFilter">Volumen de inventario</label><select id="volFilter"><option value="__ALL__">Todos</option><option value="bajo">Bajo</option><option value="medio">Medio</option><option value="alto">Alto</option><option value="__NONE__">Sin definir</option></select></div>
+    <div class="control" style="min-width:170px"><label for="volFilter">Volumen de inventario</label><select id="volFilter"><option value="__ALL__">Todos</option><option value="bajo">Bajo</option><option value="medio">Medio</option><option value="alto">Alto</option><option value="__NONE__">Sin definir</option></select></div>
     <button class="primary" id="clear">Limpiar filtros</button>
     <div class="toolbar-btns">
       <button class="add" id="addBtn">+ Agregar inventario</button>
@@ -537,27 +535,13 @@ function rebuildOptions() {
   fillSelect(deptEl, 'Todos los departamentos', departments); fillMonths(); fillPoints();
 }
 function fillSelect(el, allLabel, values) { el.innerHTML = `<option value="${ALL}">${allLabel}</option>` + values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join(''); }
-// Vuelta = número de vez que se realizó el inventario de una bodega (por código; sin código, por nombre del punto)
-var VUELTAS = new Map();
-const vueltaKey = p => { const t = String(p || '').trim().toUpperCase(); return t.split(/[^A-Z0-9]+/).find(x => /^[A-Z]{1,3}\d{1,3}$/.test(x)) || t; };
-const vueltaText = n => n ? (['Primera','Segunda','Tercera','Cuarta','Quinta','Sexta'][n - 1] || n + 'ª') + ' vuelta' : '';
-function computeVueltas() {
-  const seen = {}; VUELTAS = new Map();
-  DATA.records.filter(r => r.status === 'Realizado' && r.date && r.point).sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id)
-    .forEach(r => { const k = vueltaKey(r.point); VUELTAS.set(r.id, seen[k] = (seen[k] || 0) + 1); });
-  const sel = document.getElementById('vueltaFilter'), cur = sel.value, max = Math.max(0, ...VUELTAS.values());
-  sel.innerHTML = '<option value="">Todas</option>' + Array.from({length: max}, (_, i) => `<option value="${i + 1}">${vueltaText(i + 1)}</option>`).join('');
-  sel.value = +cur <= max ? cur : '';
-}
 function filtered() {
-  computeVueltas();
-  const vuelta = +document.getElementById('vueltaFilter').value;
-  return DATA.records.filter(r => (!vuelta || VUELTAS.get(r.id) === vuelta) && (deptEl.value === ALL || r.department === deptEl.value) && dateOk(r) && personOk(r) && (funcEl.value === ALL || (funcEl.value === '__NONE__' ? !r.func : r.func === funcEl.value)) && (pointEl.value === ALL || r.point === pointEl.value) && (volEl.value === ALL || (volEl.value === '__NONE__' ? !volLv(r.volume) : volLv(r.volume) === volEl.value)) && (statusEl.value === ALL || r.status === statusEl.value));
+  return DATA.records.filter(r => (deptEl.value === ALL || r.department === deptEl.value) && dateOk(r) && personOk(r) && (funcEl.value === ALL || (funcEl.value === '__NONE__' ? !r.func : r.func === funcEl.value)) && (pointEl.value === ALL || r.point === pointEl.value) && (volEl.value === ALL || (volEl.value === '__NONE__' ? !volLv(r.volume) : volLv(r.volume) === volEl.value)) && (statusEl.value === ALL || r.status === statusEl.value));
 }
 function renderHead() {
   const dates = DATA.dates;
   document.querySelector('#gantt thead').innerHTML = `<tr>
-    <th class="fixed fixed-1">ID</th><th class="fixed fixed-2">Departamento</th><th class="fixed fixed-3">Responsable</th><th class="fixed fixed-4">Apoyo</th><th class="fixed fixed-5">Punto</th><th>Vueltas</th><th class="vol">📦 Volumen de inventario</th><th>Fecha</th><th>Estado</th><th>Observaciones</th>
+    <th class="fixed fixed-1">ID</th><th class="fixed fixed-2">Departamento</th><th class="fixed fixed-3">Responsable</th><th class="fixed fixed-4">Apoyo</th><th class="fixed fixed-5">Punto</th><th class="vol">📦 Volumen de inventario</th><th>Fecha</th><th>Estado</th><th>Observaciones</th>
     <th class="narrow">Acta de entrega</th><th>Conciliación</th><th>Funcionario</th><th>Valorizado estimado</th>
   </tr>`;
 }
@@ -582,7 +566,7 @@ function render() {
     const statusClass = r.status === 'Programado' ? 'programmed' : 'pending';
     
     const dateLabel = r.date ? fmtDate.format(dateFromIso(r.date)) : (r.note || 'Sin fecha');
-    return `<tr data-id="${r.id}" class="${stClass(r.status)}${rowFlag(r)}"><td class="fixed fixed-edit fixed-1">${esc(r.id)}</td><td class="fixed fixed-edit fixed-2">${esc(r.department)}</td><td class="fixed fixed-edit fixed-3">${esc(r.collaborator)}</td><td class="fixed inl fixed-4"><input type="text" class="f-sup" value="${esc(cleanSup(r.support))}" placeholder=" " title="${esc(cleanSup(r.support))}"></td><td class="fixed fixed-edit fixed-5">${esc(r.point)}</td><td class="vta">${VUELTAS.has(r.id) ? `<span>${vueltaText(VUELTAS.get(r.id))}</span>` : '—'}</td><td class="inl"><input type="text" class="f-vol" list="volOpts" data-lv="${volLv(r.volume)}" style="--p:${volPct(r.volume)}%" value="${esc(String(r.volume ?? ''))}" placeholder="—" title="${esc(String(r.volume ?? ''))}"></td><td class="fecha">${r.date ? esc(fmtDate.format(dateFromIso(r.date))) + ' <span class="muted">· ' + esc(r.day || DAYS[dateFromIso(r.date).getUTCDay()]) + '</span>' : '<span class="muted">Sin fecha</span>'}</td><td class="fixed-edit status" title="${esc(dateLabel + (cleanSup(r.note) ? ' · ' + cleanSup(r.note) : ''))}">${esc(r.status)}</td><td class="inl"><input type="text" class="f-note" value="${esc(cleanSup(r.note))}" placeholder=" " title="${esc(cleanSup(r.note))}"></td>${calcCells(r)}</tr>`;
+    return `<tr data-id="${r.id}" class="${stClass(r.status)}${rowFlag(r)}"><td class="fixed fixed-edit fixed-1">${esc(r.id)}</td><td class="fixed fixed-edit fixed-2">${esc(r.department)}</td><td class="fixed fixed-edit fixed-3">${esc(r.collaborator)}</td><td class="fixed inl fixed-4"><input type="text" class="f-sup" value="${esc(cleanSup(r.support))}" placeholder=" " title="${esc(cleanSup(r.support))}"></td><td class="fixed fixed-edit fixed-5">${esc(r.point)}</td><td class="inl"><input type="text" class="f-vol" list="volOpts" data-lv="${volLv(r.volume)}" style="--p:${volPct(r.volume)}%" value="${esc(String(r.volume ?? ''))}" placeholder="—" title="${esc(String(r.volume ?? ''))}"></td><td class="fecha">${r.date ? esc(fmtDate.format(dateFromIso(r.date))) + ' <span class="muted">· ' + esc(r.day || DAYS[dateFromIso(r.date).getUTCDay()]) + '</span>' : '<span class="muted">Sin fecha</span>'}</td><td class="fixed-edit status" title="${esc(dateLabel + (cleanSup(r.note) ? ' · ' + cleanSup(r.note) : ''))}">${esc(r.status)}</td><td class="inl"><input type="text" class="f-note" value="${esc(cleanSup(r.note))}" placeholder=" " title="${esc(cleanSup(r.note))}"></td>${calcCells(r)}</tr>`;
   }).join('');
   updateAcc();
   renderCards(rows); renderAlerts(); markQuick();
@@ -958,7 +942,7 @@ applyView();
 function renderCards(rows) {
   L('cards').innerHTML = rows.map(r => {
     const sup = cleanSup(r.support), note = cleanSup(r.note), row = (k, v) => v ? `<div class="g-row"><span>${k}</span><b>${esc(v)}</b></div>` : '';
-    return `<article class="gcard${rowFlag(r)}" data-id="${r.id}" style="--sc:${COLORS[r.status] || '#9aa5b1'}"><div class="g-top"><span class="g-date">${r.date ? esc(fmtD(r.date)) + ' · ' + esc(r.day || '') : 'Sin fecha'}</span><span class="g-st">${esc(r.status)}</span></div><div class="g-point">${esc(r.point)}</div>${VUELTAS.has(r.id) ? `<div class="vta"><span>${vueltaText(VUELTAS.get(r.id))}</span></div>` : ''}<div class="g-dept">${esc(r.department)}</div>${row('Responsable', r.collaborator)}${row('Apoyo', sup)}${row('Volumen', r.volume)}${row('Observación', note)}</article>`;
+    return `<article class="gcard${rowFlag(r)}" data-id="${r.id}" style="--sc:${COLORS[r.status] || '#9aa5b1'}"><div class="g-top"><span class="g-date">${r.date ? esc(fmtD(r.date)) + ' · ' + esc(r.day || '') : 'Sin fecha'}</span><span class="g-st">${esc(r.status)}</span></div><div class="g-point">${esc(r.point)}</div><div class="g-dept">${esc(r.department)}</div>${row('Responsable', r.collaborator)}${row('Apoyo', sup)}${row('Volumen', r.volume)}${row('Observación', note)}</article>`;
   }).join('');
 }
 
@@ -994,8 +978,8 @@ document.addEventListener('keydown', e => { if (e.altKey && e.shiftKey && e.key.
 { let taps = 0, tm; document.querySelector('.hero h1').addEventListener('click', () => { taps++; clearTimeout(tm); tm = setTimeout(() => taps = 0, 1500); if (taps >= 5) { taps = 0; toggleAdmin(); } }); }
 
 $('exportBtn').onclick = () => {
-  const rows = DATA.records.map(r => ({'Fecha': r.date ? dateFromIso(r.date) : '', 'Día': r.day, 'Departamento': r.department, 'Responsable': r.collaborator, 'Apoyo': r.support || '', 'Punto': r.point, 'Volumen de inventario': r.volume || '', 'Estado': r.status, 'Observación': r.note, 'Acta de entrega': r.acta ? 'Sí' : 'No', 'Conciliación': r.conc ? 'Sí' : 'No', 'Funcionario conciliación': r.func || '', 'Valorizado estimado': r.vi ?? '', 'Items inicial': r.itemsIni ?? '', 'Items final': r.itemsFin ?? '', 'Vuelta': vueltaText(VUELTAS.get(r.id))}));
-  const ws = XLSX.utils.json_to_sheet(rows, {cellDates:true}); ws['!cols']=[{wch:12},{wch:11},{wch:18},{wch:24},{wch:24},{wch:30},{wch:22},{wch:12},{wch:30},{wch:14},{wch:13},{wch:20},{wch:20},{wch:20},{wch:12},{wch:17}];
+  const rows = DATA.records.map(r => ({'Fecha': r.date ? dateFromIso(r.date) : '', 'Día': r.day, 'Departamento': r.department, 'Responsable': r.collaborator, 'Apoyo': r.support || '', 'Punto': r.point, 'Volumen de inventario': r.volume || '', 'Estado': r.status, 'Observación': r.note, 'Acta de entrega': r.acta ? 'Sí' : 'No', 'Conciliación': r.conc ? 'Sí' : 'No', 'Funcionario conciliación': r.func || '', 'Valorizado estimado': r.vi ?? '', 'Items inicial': r.itemsIni ?? '', 'Items final': r.itemsFin ?? ''}));
+  const ws = XLSX.utils.json_to_sheet(rows, {cellDates:true}); ws['!cols']=[{wch:12},{wch:11},{wch:18},{wch:24},{wch:24},{wch:30},{wch:22},{wch:12},{wch:30},{wch:14},{wch:13},{wch:20},{wch:20},{wch:20},{wch:12}];
   const ACC = '_("$"* #,##0_);_("$"* (#,##0);_("$"* "-"??_);_(@_)';
   for (let i = 2; i <= rows.length + 1; i++) { ['M'].forEach(c => { if (ws[c+i] && ws[c+i].t === 'n') ws[c+i].z = ACC; }); }
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Cronograma');
@@ -1008,8 +992,8 @@ fillSelect(statusEl, 'Todos los estados', STATES);
 rebuildOptions(); updateSubtitle(); renderHead(); render();
 deptEl.addEventListener('change', () => { fillPoints(); render(); }); pointEl.addEventListener('change', render); [dateFromEl, dateToEl].forEach(el => el.addEventListener('change', () => { MONTHS.clear(); render(); }));
 noDateEl.addEventListener('change', () => { MONTHS.clear(); dateFromEl.disabled = dateToEl.disabled = noDateEl.checked; render(); });
-personEl.addEventListener('change', () => { try { if (personEl.value === ALL) localStorage.removeItem(PERSON_KEY); else localStorage.setItem(PERSON_KEY, personEl.value); } catch (e) {} render(); }); funcEl.addEventListener('change', render); volEl.addEventListener('change', render); statusEl.addEventListener('change', render); document.getElementById('vueltaFilter').addEventListener('change', render);
-document.getElementById('clear').addEventListener('click', () => { document.getElementById('vueltaFilter').value=''; MONTHS.clear(); deptEl.value=ALL; dateFromEl.value=''; dateToEl.value=''; noDateEl.checked=false; dateFromEl.disabled=dateToEl.disabled=false; personEl.value=ALL; try { localStorage.removeItem(PERSON_KEY); } catch (e) {} funcEl.value=ALL; volEl.value=ALL; statusEl.value=ALL; fillPoints(); pointEl.value=ALL; render(); });
+personEl.addEventListener('change', () => { try { if (personEl.value === ALL) localStorage.removeItem(PERSON_KEY); else localStorage.setItem(PERSON_KEY, personEl.value); } catch (e) {} render(); }); funcEl.addEventListener('change', render); volEl.addEventListener('change', render); statusEl.addEventListener('change', render);
+document.getElementById('clear').addEventListener('click', () => { MONTHS.clear(); deptEl.value=ALL; dateFromEl.value=''; dateToEl.value=''; noDateEl.checked=false; dateFromEl.disabled=dateToEl.disabled=false; personEl.value=ALL; try { localStorage.removeItem(PERSON_KEY); } catch (e) {} funcEl.value=ALL; volEl.value=ALL; statusEl.value=ALL; fillPoints(); pointEl.value=ALL; render(); });
 </script>
 <datalist id="volOpts"><option value="Bajo"><option value="Medio"><option value="Alto"></datalist>
 </body>
