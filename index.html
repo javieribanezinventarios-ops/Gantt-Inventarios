@@ -284,6 +284,17 @@ body.cardsview .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax
 .g-st{padding:1px 9px;border-radius:999px;background:#eef4fc;color:#0b2a6b}
 .fecha .vta{display:block;margin-top:3px;text-align:left}.vta span.proy{background:transparent;border-style:dashed}
 #legend{display:none}
+.tgl{height:32px;border-radius:8px;border:1px solid #c9d6e4;background:#fff;color:#172b4d;font:inherit;font-size:13px;font-weight:700;padding:0 12px;cursor:pointer}body:not(.admin) .tgl.adm{display:none}
+.card.sec{margin-top:18px}.card.sec>summary{cursor:pointer;padding:14px 18px;color:#172b4d;font-size:16px}.card.sec>summary span{color:#667085;font-weight:600;font-size:13px}
+.sec-body{padding:4px 18px 18px;background:#fff;color:#172b4d}.sec-body h3{margin:16px 0 8px;font-size:14px}.sec-body select{height:28px;border-radius:8px;border:1px solid #c9d6e4}
+.av-kpis{display:flex;gap:14px;flex-wrap:wrap}.av-kpis>div{flex:1 1 220px;padding:12px 16px;border-radius:12px;background:#f3f7fc;border:1px solid #dfe7ef}.av-kpis b{font-size:30px;display:block}.av-kpis small{color:#667085;display:block}
+.av-months{display:flex;gap:8px;align-items:flex-end;overflow-x:auto;padding-bottom:4px}.av-months>div{display:flex;flex-direction:column;align-items:center;min-width:58px;font-size:11px;gap:1px}.av-plot{height:140px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}.av-plot>b{font-size:11px;white-space:nowrap}.av-col{width:28px;display:flex;flex-direction:column;justify-content:flex-end;background:#f3f7fc;border-radius:5px;overflow:hidden}
+.av-col i,.av-leg i{display:inline-block}.av-col i.d,.av-leg i.d{background:#2fa35b}.av-col i.o,.av-leg i.o{background:#c9d3e3}.av-leg i{width:10px;height:10px;border-radius:3px;margin:0 4px 0 10px}.av-leg{font-size:12px;color:#667085}
+.av-by{max-height:300px;overflow:auto}.av-row{cursor:pointer;border-radius:8px;padding-left:6px!important}.av-row:hover{background:#f3f7fc}.av-row.on{background:#e3f0ff;outline:2px solid #2b7be4}.av-selbar{margin:6px 0 0;padding:8px 12px;border-radius:10px;background:#e3f0ff;font-size:13px}.av-selbar button{margin-left:10px;border:0;background:#fff;border-radius:8px;padding:3px 10px;cursor:pointer;font-weight:700}
+.av-by>div{display:grid;grid-template-columns:minmax(120px,1.2fr) 3fr minmax(230px,1.2fr);gap:10px;align-items:center;padding:4px 0;font-size:13px}.av-bar{display:flex;height:10px;border-radius:99px;background:#e6ecf5;overflow:hidden}.av-bar i{display:block;height:100%;background:#2fa35b}.av-bar i.c{background:#d64545}
+.h-table td span.prev{border-bottom:1px dashed #667085;color:#667085}.st[data-st]{cursor:pointer}
+.h-scroll{max-height:520px;overflow:auto}.h-table{width:100%;border-collapse:collapse;font-size:13px}.h-table th,.h-table td{padding:7px 10px;border-bottom:1px solid #dfe7ef;text-align:left;white-space:nowrap}
+.h-table>thead th{position:sticky;top:0;background:#17365d;color:#fff}.h-table tr[data-k]{cursor:pointer}.h-table tr[data-k]:hover{background:#f6f9fc}.h-det>td{background:#f6f9fc}.h-det td.obs{white-space:normal;min-width:200px}.h-note{font-size:12px;color:#667085;margin:8px 0 0}
 .vta{white-space:nowrap;text-align:center}.vta span{display:inline-block;padding:2px 10px;border-radius:99px;background:#eef2ff;border:1px solid #bcc8f5;color:#2b3a8c;font-size:12px;font-weight:700}
 .g-point{font-size:16px;font-weight:800;margin-top:6px}.g-dept{font-size:12px;color:#667085;margin-bottom:6px}
 .g-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0;border-top:1px dashed #e3ebf5}
@@ -337,7 +348,8 @@ body.cardsview .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax
 <div class="control" style="min-width:330px"><label for="dateFrom">Calendario</label><div class="cal-row"><input type="date" id="dateFrom" aria-label="Desde" title="Desde"><span>→</span><input type="date" id="dateTo" aria-label="Hasta" title="Hasta"><label class="chk"><input type="checkbox" id="noDate"> Sin fecha</label></div></div>
     <div class="control" style="min-width:170px"><label for="statusFilter">Estado</label><select id="statusFilter"></select></div>
     <div class="control" style="min-width:170px"><label for="funcFilter">Funcionario</label><select id="funcFilter"><option value="__ALL__">Todos</option><option>Javier</option><option>Abigaid</option><option value="__NONE__">Sin asignar</option></select></div>
-    <div class="control" style="min-width:170px"><label for="vueltaFilter">Vueltas</label><select id="vueltaFilter"><option value="">Todas</option></select></div>
+    <div class="control" style="min-width:220px"><label for="searchBox">Buscar</label><input id="searchBox" type="search" placeholder="Punto, responsable, observación…"></div>
+<div class="control" style="min-width:170px"><label for="vueltaFilter">Vueltas</label><select id="vueltaFilter"><option value="">Todas</option></select></div>
 <div class="control" style="min-width:170px"><label for="modFilter">Modalidad</label><select id="modFilter"><option value="">Todas</option><option>Virtual</option><option>Física</option><option>Sin definir</option></select></div>
 <div class="control" style="min-width:170px"><label for="volFilter">Volumen de inventario</label><select id="volFilter"><option value="__ALL__">Todos</option><option value="bajo">Bajo</option><option value="medio">Medio</option><option value="alto">Alto</option><option value="__NONE__">Sin definir</option></select></div>
     <button class="primary" id="clear">Limpiar filtros</button>
@@ -362,9 +374,11 @@ body.cardsview .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax
     <div class="person-note">Incluye los inventarios donde aparece como Responsable o como Apoyo, respetando los demás filtros activos (calendario, departamento, estado…).</div>
   </section>
   <section class="card">
-    <div class="card-head"><h2 id="resultTitle">Cronograma completo</h2><div class="legend" id="legend"></div><div class="qd"><button type="button" data-q="today">Hoy</button><button type="button" data-q="week">Esta semana</button><button type="button" data-q="month">Este mes</button></div><div class="head-btns"><button type="button" class="mini" id="viewToggle">☰ Vista: Tabla</button></div></div>
+    <div class="card-head"><h2 id="resultTitle">Cronograma completo</h2><div class="legend" id="legend"></div><button type="button" class="tgl adm" id="alertToggle"></button><div class="qd"><button type="button" data-q="today">Hoy</button><button type="button" data-q="week">Esta semana</button><button type="button" data-q="month">Este mes</button></div><div class="head-btns"><button type="button" class="mini" id="viewToggle">☰ Vista: Tabla</button></div></div>
     <div class="scroll"><table id="gantt"><thead></thead><tbody></tbody></table><div class="empty" id="empty" hidden>No hay registros para la combinación seleccionada.</div><div class="cards" id="cards"></div></div>
   </section>
+<details class="card sec" id="avanceCard" open><summary><b>Avance y cumplimiento</b><span id="avSum"></span></summary><div class="sec-body" id="avBody"></div></details>
+<details class="card sec" id="histCard" open><summary><b>Historial por bodega</b><span id="hiSum"></span></summary><div class="sec-body" id="hiBody"></div></details>
 <details class="live-foot"><summary>⚙ Conexión con Google Sheets <span id="sheetMini"></span></summary>
     <div class="live-box">
       <strong>Hoja de Google (conexión fija)</strong>
@@ -541,7 +555,13 @@ function rebuildOptions() {
 }
 function fillSelect(el, allLabel, values) { el.innerHTML = `<option value="${ALL}">${allLabel}</option>` + values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join(''); }
 // Vuelta = número de vez que se realizó el inventario de una bodega (por código; sin código, por nombre del punto)
-var VUELTAS = new Map();
+var VUELTAS = new Map(), ALERT_FN = null, ALERT_KEY = '', HIST_OPEN = new Set();
+var ALERTS_ON = true; try { ALERTS_ON = localStorage.getItem('gantt_alertas') !== '0'; } catch (e) {}
+const searchOk = r => { const q = normalize(document.getElementById('searchBox').value); return !q || normalize([r.point, r.department, r.collaborator, r.support, r.note, r.status].join(' ')).includes(q); };
+const ALERT_DEFS = {
+  sinActa: r => r.status === 'Realizado' && !r.acta, sinConc: r => r.status === 'Realizado' && !r.conc,
+  sinVf: r => r.status === 'Realizado' && r.vf == null, sinMod: r => r.status === 'Realizado' && !modalidad(r)
+};
 // Modalidad: columna "Modalidad" de la hoja; si está vacía, lo que diga la Observación. Sin dato no se supone.
 const modalidad = r => { const t = normalize(r.mod || r.note || ''); return t.includes('virtual') ? 'Virtual' : t.includes('fisic') ? 'Física' : ''; };
 const vueltaBadge = r => VUELTAS.has(r.id) ? `<span class="vta"><span class="${r.status === 'Realizado' ? '' : 'proy'}" title="${r.status === 'Realizado' ? 'Vuelta realizada' : 'Vuelta prevista, si se realiza en la fecha programada'}">${vueltaText(VUELTAS.get(r.id))}</span></span>` : '';
@@ -558,7 +578,7 @@ function computeVueltas() {
 function filtered() {
   computeVueltas();
   const vuelta = +document.getElementById('vueltaFilter').value, modo = document.getElementById('modFilter').value;
-  return DATA.records.filter(r => (!vuelta || VUELTAS.get(r.id) === vuelta) && (!modo || (modalidad(r) || 'Sin definir') === modo) && (deptEl.value === ALL || r.department === deptEl.value) && dateOk(r) && personOk(r) && (funcEl.value === ALL || (funcEl.value === '__NONE__' ? !r.func : r.func === funcEl.value)) && (pointEl.value === ALL || r.point === pointEl.value) && (volEl.value === ALL || (volEl.value === '__NONE__' ? !volLv(r.volume) : volLv(r.volume) === volEl.value)) && (statusEl.value === ALL || r.status === statusEl.value));
+  return DATA.records.filter(r => (!vuelta || VUELTAS.get(r.id) === vuelta) && (!modo || (modalidad(r) || 'Sin definir') === modo) && (!ALERT_FN || ALERT_FN(r)) && searchOk(r) && (deptEl.value === ALL || r.department === deptEl.value) && dateOk(r) && personOk(r) && (funcEl.value === ALL || (funcEl.value === '__NONE__' ? !r.func : r.func === funcEl.value)) && (pointEl.value === ALL || r.point === pointEl.value) && (volEl.value === ALL || (volEl.value === '__NONE__' ? !volLv(r.volume) : volLv(r.volume) === volEl.value)) && (statusEl.value === ALL || r.status === statusEl.value));
 }
 function renderHead() {
   const dates = DATA.dates;
@@ -591,7 +611,7 @@ function render() {
     return `<tr data-id="${r.id}" class="${stClass(r.status)}${rowFlag(r)}"><td class="fixed fixed-edit fixed-1">${esc(r.id)}</td><td class="fixed fixed-edit fixed-2">${esc(r.department)}</td><td class="fixed fixed-edit fixed-3">${esc(r.collaborator)}</td><td class="fixed inl fixed-4"><input type="text" class="f-sup" value="${esc(cleanSup(r.support))}" placeholder=" " title="${esc(cleanSup(r.support))}"></td><td class="fixed fixed-edit fixed-5">${esc(r.point)}</td><td class="vta">${modalidad(r) || '—'}</td><td class="inl"><input type="text" class="f-vol" list="volOpts" data-lv="${volLv(r.volume)}" style="--p:${volPct(r.volume)}%" value="${esc(String(r.volume ?? ''))}" placeholder="—" title="${esc(String(r.volume ?? ''))}"></td><td class="fecha">${r.date ? esc(fmtDate.format(dateFromIso(r.date))) + ' <span class="muted">· ' + esc(r.day || DAYS[dateFromIso(r.date).getUTCDay()]) + '</span>' : '<span class="muted">Sin fecha</span>'}${vueltaBadge(r)}</td><td class="fixed-edit status" title="${esc(dateLabel + (cleanSup(r.note) ? ' · ' + cleanSup(r.note) : ''))}">${esc(r.status)}</td><td class="inl"><input type="text" class="f-note" value="${esc(cleanSup(r.note))}" placeholder=" " title="${esc(cleanSup(r.note))}"></td>${calcCells(r)}</tr>`;
   }).join('');
   updateAcc();
-  renderCards(rows); renderAlerts(); markQuick();
+  renderCards(rows); renderAlerts(); markQuick(); renderAvance(); renderHistorial();
 }
 // Total de todos los estados: usa TODOS los registros (sin filtros). Si se agrega un estado a STATES
 // (o llega uno nuevo en los datos), aparece solo y entra en la suma.
@@ -603,7 +623,7 @@ function renderStateTotals() {
   document.getElementById('stateTotal').textContent = total;
   document.getElementById('stateBar').innerHTML = names.filter(n => counts[n]).map(n => `<i style="flex:${counts[n]};background:${COLORS[n] || '#9aa5b1'}" title="${esc(n)}: ${counts[n]}"></i>`).join('');
   document.getElementById('stateChips').innerHTML = names.filter(n => STATES.includes(n) || counts[n])
-    .map(n => { const c = counts[n] || 0, p = total ? c / total * 100 : 0; return `<span class="st${c ? '' : ' zero'}" style="--c:${COLORS[n] || '#9aa5b1'}"><span class="st-name"><i></i>${esc(n)}</span><b>${c}</b><small>${c && p < 1 ? '<1' : Math.round(p)}%</small></span>`; }).join('');
+    .map(n => { const c = counts[n] || 0, p = total ? c / total * 100 : 0; return `<span class="st${c ? '' : ' zero'}" data-st="${esc(n)}" style="--c:${COLORS[n] || '#9aa5b1'}"><span class="st-name"><i></i>${esc(n)}</span><b>${c}</b><small>${c && p < 1 ? '<1' : Math.round(p)}%</small></span>`; }).join('');
 }
 function updateSubtitle() {
   subtitleEl.textContent = 'Cronograma oficial del departamento de inventarios';
@@ -620,14 +640,14 @@ function parseWorkbook(buffer, filename, opts = {}) {
   const idx=(...names)=>{ for(const n of names){const i=headers.indexOf(normalize(n)); if(i>=0) return i;} return -1; };
   const cDate=idx('Fecha'), cDay=idx('Día','Dia'), cDept=idx('Departamento'), cCollab=idx('Responsable','Funcionario/Colaborador','Colaborador','Funcionario'), cPoint=idx('Punto'), cStatus=idx('Estado'), cNote=idx('Observación','Observacion'), cConc=idx('Conciliación','Conciliacion'), cVi=idx('Valorizado estimado','Valorizado inicial'), cFn=idx('Funcionario conciliación','Funcionario conciliacion'), cActa=idx('Acta de entrega','Acta'), cSup=idx('Apoyo','Apoyos'), cVol=idx('Volumen de inventario','Volumen'), cIi=idx('Items inicial','Ithems inicial','Items iniciales','Item inicial'), cIf=idx('Items final','Ithems final','Items finales','Item final');
   if(cDate<0 || cCollab<0 || cPoint<0) throw new Error('Faltan columnas requeridas: Fecha, Funcionario/Colaborador o Punto.');
-  const cMod=idx('Modalidad');
+  const cMod=idx('Modalidad'), cVf=idx('Valorizado final');
   const records=rows.slice(1).filter(row=>row.some(v=>String(v??'').trim()!=='')).map((row,i)=>{
     const rawDate=row[cDate], date=toIso(rawDate), rawStatus=cStatus>=0?String(row[cStatus]??'').trim():'';
     const status=STATES.find(x=>normalize(x)===normalize(rawStatus)) || (date ? 'Programado' : 'Pendiente');
     const point=String(row[cPoint]??'').trim() || 'Sin punto';
     const dept=cDept>=0 && String(row[cDept]??'').trim() ? String(row[cDept]).trim() : departmentFor(point);
     let note=cNote>=0 ? cleanSup(row[cNote]) : ''; if(!date && !note && typeof rawDate==='string' && rawDate.trim()) note=rawDate.trim();
-    return {id:i+1,date,rawDate:(!date && rawDate!=null && String(rawDate).trim()!=='') ? String(rawDate).trim() : '',day:date?DAYS[dateFromIso(date).getUTCDay()]:String(row[cDay]??'').trim(),department:dept,collaborator:String(row[cCollab]??'').trim()||'Sin asignar',point,status,note,acta:cActa>=0&&['si','x','true','1','yes','verdadero'].includes(normalize(row[cActa])),conc:cConc>=0&&['si','x','true','1','yes','verdadero'].includes(normalize(row[cConc])),vi:cVi>=0?numOrNull(row[cVi]):null,mod:cMod>=0?String(row[cMod]??'').trim():'',itemsIni:cIi>=0?numOrNull(row[cIi]):null,itemsFin:cIf>=0?numOrNull(row[cIf]):null,support:cSup>=0?cleanSup(row[cSup]):'',volume:cVol>=0?String(row[cVol]??'').trim():'',func:cFn>=0?(['Javier','Abigaid'].find(x=>normalize(x)===normalize(row[cFn]))||''):''};
+    return {id:i+1,date,rawDate:(!date && rawDate!=null && String(rawDate).trim()!=='') ? String(rawDate).trim() : '',day:date?DAYS[dateFromIso(date).getUTCDay()]:String(row[cDay]??'').trim(),department:dept,collaborator:String(row[cCollab]??'').trim()||'Sin asignar',point,status,note,acta:cActa>=0&&['si','x','true','1','yes','verdadero'].includes(normalize(row[cActa])),conc:cConc>=0&&['si','x','true','1','yes','verdadero'].includes(normalize(row[cConc])),vi:cVi>=0?numOrNull(row[cVi]):null,vf:cVf>=0?numOrNull(row[cVf]):null,statusRaw:String(rawStatus??'').trim(),actaRaw:cActa>=0?String(row[cActa]??'').trim():'',funcRaw:cFn>=0?String(row[cFn]??'').trim():'',mod:cMod>=0?String(row[cMod]??'').trim():'',itemsIni:cIi>=0?numOrNull(row[cIi]):null,itemsFin:cIf>=0?numOrNull(row[cIf]):null,support:cSup>=0?cleanSup(row[cSup]):'',volume:cVol>=0?String(row[cVol]??'').trim():'',func:cFn>=0?(['Javier','Abigaid'].find(x=>normalize(x)===normalize(row[cFn]))||''):''};
   });
   const keep={d:deptEl.value,p:pointEl.value};
   DATA=rebuildData(records); if(!LIVE) save(); rebuildOptions();
@@ -893,14 +913,20 @@ function computeInsights() {
   const issues = [], years = {};
   DATA.records.forEach(r => { if (r.date) years[r.date.slice(0, 4)] = (years[r.date.slice(0, 4)] || 0) + 1; });
   const mainYear = Object.keys(years).sort((a, b) => years[b] - years[a])[0];
+  const deptN = {}; DATA.records.forEach(r => deptN[r.department] = (deptN[r.department] || 0) + 1);
   const dup = new Map(); DATA.records.forEach(r => { if (r.date && r.point !== 'Sin punto') { const k = r.date + '|' + normalize(r.point); dup.set(k, (dup.get(k) || 0) + 1); } });
   DATA.records.forEach(r => {
     const add = msg => issues.push({r, msg});
     if (!r.date && r.rawDate) add(`La fecha “${r.rawDate}” no se reconoce como fecha`);
     else if (!r.date && !['Pendiente', 'Cancelado'].includes(r.status)) add(`Estado “${r.status}” pero sin fecha`);
-    if (r.date && mainYear && r.date.slice(0, 4) !== mainYear) add(`Año distinto al resto de la hoja (${r.date.slice(0, 4)})`);
+    if (r.date && Math.abs(+r.date.slice(0, 4) - new Date().getFullYear()) > 1) add(`Año poco probable (${r.date.slice(0, 4)}): revisar la fecha`);
     if (r.point === 'Sin punto') add('Falta el punto');
     if (r.collaborator === 'Sin asignar') add('Falta el colaborador');
+    if (r.statusRaw && !STATES.some(x => normalize(x) === normalize(r.statusRaw))) add(`Estado “${r.statusRaw}” no reconocido; se muestra como ${r.status}`);
+    if (r.actaRaw && !['si', 'x', 'true', '1', 'yes', 'verdadero', 'no', 'false', '0'].includes(normalize(r.actaRaw))) add(`Acta de entrega con valor no reconocido “${r.actaRaw}”`);
+    if (r.funcRaw && !r.func && normalize(r.funcRaw) !== 'por definir') add(`Funcionario “${r.funcRaw}” no reconocido`);
+    if (r.status !== 'Cancelado' && r.vi == null) add('Sin valorizado inicial');
+    if (deptN[r.department] === 1) add(`Departamento que aparece una sola vez (“${r.department}”): revisar escritura`);
     if (r.date && r.point !== 'Sin punto' && dup.get(r.date + '|' + normalize(r.point)) > 1) add('Mismo punto repetido en la misma fecha');
   });
   return {conflicts, loads, issues};
@@ -919,7 +945,7 @@ function renderInsights(ins) {
   L('insBody').innerHTML = h;
 }
 function renderAlerts() {
-  const bar = L('alertBar'); if (!ADMIN || !DATA.records.length) { bar.hidden = true; L('insights').hidden = true; return; }
+  const bar = L('alertBar'); if (!ADMIN || !DATA.records.length || !ALERTS_ON) { bar.hidden = true; L('insights').hidden = true; return; }
   bar.hidden = false; L('insights').hidden = false;
   const t = todayIso(), recs = DATA.records.filter(personOk), end = addDays(t, 7), ins = computeInsights();
   const hoy = recs.filter(r => r.date === t).length, prox = recs.filter(r => r.date && r.date >= t && r.date <= end).length;
@@ -927,13 +953,16 @@ function renderAlerts() {
   const nx = ins.conflicts.length + ins.loads.length, q = ins.issues.length;
   const f = dateFromEl.value, tv = dateToEl.value, st = statusEl.value, act = {hoy: f === t && tv === t && st === ALL, prox: f === t && tv === end && st === ALL, venc: !f && tv === addDays(t, -1) && st === 'Programado'};
   const chip = (a, ico, label, n, cls) => `<button type="button" class="achip ${n ? cls : ''}${act[a] ? ' active' : ''}" data-a="${a}"><span>${ico}</span><b>${n}</b> ${label}</button>`;
-  bar.innerHTML = `<span class="a-title">Alertas${personEl.value !== ALL ? ' de ' + esc(personEl.value) : ''}</span>` + chip('hoy', '📍', 'Hoy', hoy, 'info') + chip('prox', '⏭', 'Próximos 7 días', prox, 'info') + chip('venc', '⏰', 'Programados vencidos', venc, 'bad') + chip('cruces', '⚠️', 'Cruces / carga alta', nx, 'warn') + chip('datos', '🧾', 'Datos por revisar', q, 'warn');
+  bar.innerHTML = `<span class="a-title">Alertas${personEl.value !== ALL ? ' de ' + esc(personEl.value) : ''}</span>` + chip('hoy', '📍', 'Hoy', hoy, 'info') + chip('prox', '⏭', 'Próximos 7 días', prox, 'info') + chip('venc', '⏰', 'Programados vencidos', venc, 'bad') + chip('cruces', '⚠️', 'Cruces / carga alta', nx, 'warn') + chip('datos', '🧾', 'Datos por revisar', q, 'warn')
+    + [['sinActa', '📄', 'Realizados sin acta'], ['sinConc', '🧮', 'Realizados sin conciliación'], ['sinVf', '💲', 'Realizados sin valorizado final'], ['sinMod', '🖥️', 'Realizados sin modalidad']]
+      .map(([a, ico, label]) => { const n = recs.filter(ALERT_DEFS[a]).length; return `<button type="button" class="achip ${n ? (a === 'sinMod' ? 'info' : 'warn') : ''}${ALERT_KEY === a ? ' active' : ''}" data-a="${a}"><span>${ico}</span><b>${n}</b> ${label}</button>`; }).join('');
   renderInsights(ins);
 }
-function quickFilter(a, b, status) { deptEl.value = ALL; fillPoints(); pointEl.value = ALL; funcEl.value = ALL; volEl.value = ALL; statusEl.value = status || ALL; setRange(a, b); }
+function quickFilter(a, b, status) { ALERT_FN = null; ALERT_KEY = ''; deptEl.value = ALL; fillPoints(); pointEl.value = ALL; funcEl.value = ALL; volEl.value = ALL; statusEl.value = status || ALL; setRange(a, b); }
 L('alertBar').addEventListener('click', e => {
   const b = e.target.closest('.achip'); if (!b) return; const t = todayIso();
-  if (b.classList.contains('active')) { statusEl.value = ALL; setRange('', ''); return; }
+  if (ALERT_DEFS[b.dataset.a]) { const k = b.dataset.a, was = ALERT_KEY === k; quickFilter('', '', was ? '' : 'Realizado'); if (!was) { ALERT_KEY = k; ALERT_FN = ALERT_DEFS[k]; } render(); return; }
+  if (b.classList.contains('active')) { ALERT_FN = null; ALERT_KEY = ''; statusEl.value = ALL; setRange('', ''); return; }
   if (b.dataset.a === 'hoy') quickFilter(t, t);
   else if (b.dataset.a === 'prox') quickFilter(t, addDays(t, 7));
   else if (b.dataset.a === 'venc') quickFilter('', addDays(t, -1), 'Programado');
@@ -1001,7 +1030,7 @@ document.addEventListener('keydown', e => { if (e.altKey && e.shiftKey && e.key.
 { let taps = 0, tm; document.querySelector('.hero h1').addEventListener('click', () => { taps++; clearTimeout(tm); tm = setTimeout(() => taps = 0, 1500); if (taps >= 5) { taps = 0; toggleAdmin(); } }); }
 
 $('exportBtn').onclick = () => {
-  const rows = DATA.records.map(r => ({'Fecha': r.date ? dateFromIso(r.date) : '', 'Día': r.day, 'Departamento': r.department, 'Responsable': r.collaborator, 'Apoyo': r.support || '', 'Punto': r.point, 'Volumen de inventario': r.volume || '', 'Estado': r.status, 'Observación': r.note, 'Acta de entrega': r.acta ? 'Sí' : 'No', 'Conciliación': r.conc ? 'Sí' : 'No', 'Funcionario conciliación': r.func || '', 'Valorizado estimado': r.vi ?? '', 'Items inicial': r.itemsIni ?? '', 'Items final': r.itemsFin ?? '', 'Vuelta': vueltaText(VUELTAS.get(r.id)), 'Modalidad': modalidad(r)}));
+  const rows = filtered().map(r => ({'Fecha': r.date ? dateFromIso(r.date) : '', 'Día': r.day, 'Departamento': r.department, 'Responsable': r.collaborator, 'Apoyo': r.support || '', 'Punto': r.point, 'Volumen de inventario': r.volume || '', 'Estado': r.status, 'Observación': r.note, 'Acta de entrega': r.acta ? 'Sí' : 'No', 'Conciliación': r.conc ? 'Sí' : 'No', 'Funcionario conciliación': r.func || '', 'Valorizado estimado': r.vi ?? '', 'Items inicial': r.itemsIni ?? '', 'Items final': r.itemsFin ?? '', 'Vuelta': vueltaText(VUELTAS.get(r.id)), 'Modalidad': modalidad(r)}));
   const ws = XLSX.utils.json_to_sheet(rows, {cellDates:true}); ws['!cols']=[{wch:12},{wch:11},{wch:18},{wch:24},{wch:24},{wch:30},{wch:22},{wch:12},{wch:30},{wch:14},{wch:13},{wch:20},{wch:20},{wch:20},{wch:12},{wch:17},{wch:12}];
   const ACC = '_("$"* #,##0_);_("$"* (#,##0);_("$"* "-"??_);_(@_)';
   for (let i = 2; i <= rows.length + 1; i++) { ['M'].forEach(c => { if (ws[c+i] && ws[c+i].t === 'n') ws[c+i].z = ACC; }); }
@@ -1016,7 +1045,49 @@ rebuildOptions(); updateSubtitle(); renderHead(); render();
 deptEl.addEventListener('change', () => { fillPoints(); render(); }); pointEl.addEventListener('change', render); [dateFromEl, dateToEl].forEach(el => el.addEventListener('change', () => { MONTHS.clear(); render(); }));
 noDateEl.addEventListener('change', () => { MONTHS.clear(); dateFromEl.disabled = dateToEl.disabled = noDateEl.checked; render(); });
 personEl.addEventListener('change', () => { try { if (personEl.value === ALL) localStorage.removeItem(PERSON_KEY); else localStorage.setItem(PERSON_KEY, personEl.value); } catch (e) {} render(); }); funcEl.addEventListener('change', render); volEl.addEventListener('change', render); statusEl.addEventListener('change', render); document.getElementById('vueltaFilter').addEventListener('change', render); document.getElementById('modFilter').addEventListener('change', render);
-document.getElementById('clear').addEventListener('click', () => { document.getElementById('vueltaFilter').value=''; document.getElementById('modFilter').value=''; MONTHS.clear(); deptEl.value=ALL; dateFromEl.value=''; dateToEl.value=''; noDateEl.checked=false; dateFromEl.disabled=dateToEl.disabled=false; personEl.value=ALL; try { localStorage.removeItem(PERSON_KEY); } catch (e) {} funcEl.value=ALL; volEl.value=ALL; statusEl.value=ALL; fillPoints(); pointEl.value=ALL; render(); });
+var AV_SEL = '';
+const avKey = (r, by) => by === 'dep' ? r.department : r.collaborator;
+function renderAvance() {
+  const all = filtered(), t = todayIso(), pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
+  const by = document.getElementById('avBy') ? document.getElementById('avBy').value : 'dep', ord = document.getElementById('avSort') ? document.getElementById('avSort').value : 'n';
+  const grp = {}; all.forEach(r => { const k = avKey(r, by), nk = normalize(k), g = grp[nk] ||= {d: 0, n: 0, c: 0, k}; if (/[^\x00-\x7f]/.test(k)) g.k = k; g.n++; if (r.status === 'Realizado') g.d++; if (r.status === 'Cancelado') g.c++; });
+  if (AV_SEL && !grp[AV_SEL]) AV_SEL = '';
+  const rows = AV_SEL ? all.filter(r => normalize(avKey(r, by)) === AV_SEL) : all;
+  const done = rows.filter(r => r.status === 'Realizado'), due = rows.filter(r => r.date && r.date <= t), dueDone = due.filter(r => r.status === 'Realizado');
+  document.getElementById('avSum').textContent = (AV_SEL ? ` · ${grp[AV_SEL].k}` : '') + ` · ${pct(done.length, rows.length)} realizado`;
+  const mon = {}, used = new Set(), ORDER = ['Realizado', 'En proceso', 'Reprogramado', 'Pendiente', 'Programado', 'Cancelado'], col = st => st === 'Programado' ? '#c9d3e3' : (COLORS[st] || '#9aa5b1');
+  rows.forEach(r => { if (!r.date) return; const m = mon[r.date.slice(0, 7)] ||= {d: 0, o: 0, s: {}}; m.s[r.status] = (m.s[r.status] || 0) + 1; r.status === 'Realizado' ? m.d++ : m.o++; used.add(r.status); });
+  const keys = Object.keys(mon).sort(), mx = Math.max(1, ...keys.map(k => mon[k].d + mon[k].o));
+  document.getElementById('avBody').innerHTML = (AV_SEL ? `<p class="av-selbar">Mostrando solo: <b>${esc(grp[AV_SEL].k)}</b> <button type="button" data-clear>✕ Ver todos</button></p>` : '') +
+    `<div class="av-kpis"><div><b>${pct(done.length, rows.length)}</b><span>Avance</span><small>${done.length} realizados de ${rows.length} (incluye ${rows.filter(r => r.status === 'Cancelado').length} cancelados)</small></div>
+    <div><b>${pct(dueDone.length, due.length)}</b><span>Cumplimiento a hoy</span><small>${dueDone.length} realizados de ${due.length} con fecha hasta hoy</small></div></div>
+    <h3>Por mes <small class="muted">(altura = inventarios del mes · verde = realizados)</small></h3><div class="av-months">${keys.map(k => { const m = mon[k], n = m.d + m.o; return `<div title="${k}: ${n} inventarios en el mes, ${m.d} realizados (${pct(m.d, n)}) · ${ORDER.filter(st => m.s[st]).map(st => st + ' ' + m.s[st]).join(' · ')}"><div class="av-plot"><b>${m.d} de ${n}</b><div class="av-col" style="height:${Math.max(8, n / mx * 100)}px">${[...ORDER].reverse().filter(st => m.s[st]).map(st => `<i style="height:${m.s[st] / n * 100}%;background:${col(st)}"></i>`).join('')}</div></div><small>${MONTH_NAMES[+k.slice(5) - 1]} ${k.slice(2, 4)}</small><small>${pct(m.d, n)}</small></div>`; }).join('') || '<p class="muted">Sin fechas en la vista.</p>'}</div><p class="av-leg">${ORDER.filter(st => used.has(st)).map(st => `<i style="background:${col(st)}"></i>${st}`).join(' ')} · el número sobre cada barra es «realizados de inventarios del mes»</p>
+    <h3>Por <select id="avBy"><option value="dep">departamento</option><option value="col">responsable</option></select> <select id="avSort" aria-label="Ordenar"><option value="n">Más inventarios</option><option value="hi">Mayor cumplimiento</option><option value="lo">Menor cumplimiento</option></select> <small class="muted">(pulsa un nombre para ver solo sus datos)</small></h3>
+    <div class="av-by">${Object.entries(grp).sort((a, b) => ord === 'hi' ? b[1].d / b[1].n - a[1].d / a[1].n || b[1].n - a[1].n : ord === 'lo' ? a[1].d / a[1].n - b[1].d / b[1].n || b[1].n - a[1].n : b[1].n - a[1].n).map(([nk, g]) => `<div class="av-row${nk === AV_SEL ? ' on' : ''}" data-nk="${esc(nk)}" tabindex="0" role="button" aria-pressed="${nk === AV_SEL}"><span>${esc(g.k)}</span><div class="av-bar"><i style="width:${g.d / g.n * 100}%"></i><i class="c" style="width:${g.c / g.n * 100}%"></i></div><b>${g.d} realizados de ${g.n}${g.c ? ` (${g.c} cancelados)` : ''} · ${pct(g.d, g.n)}</b></div>`).join('')}</div>`;
+  document.getElementById('avBy').value = by; document.getElementById('avSort').value = ord;
+}
+function renderHistorial() {
+  const shown = new Set(filtered().map(r => vueltaKey(r.point))), by = new Map();
+  DATA.records.forEach(r => { if (r.status === 'Cancelado' || !r.date || !r.point) return; const k = vueltaKey(r.point); if (shown.has(k)) (by.get(k) || by.set(k, []).get(k)).push(r); });
+  const list = [...by].map(([k, v]) => { v.sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id); const u = v[v.length - 1]; return {k, v, point: u.point, dep: u.department}; })
+    .sort((a, b) => a.dep.localeCompare(b.dep, 'es') || a.point.localeCompare(b.point, 'es', {numeric: true}));
+  const max = Math.max(0, ...list.map(h => h.v.length)), nd = h => h.v.filter(r => r.status === 'Realizado').length, money = v => v == null ? '—' : fmtMoney(v);
+  document.getElementById('hiSum').textContent = ` · ${list.length} bodegas · ${list.filter(h => nd(h) >= 2).length} con 2 o más realizados`;
+  document.getElementById('hiBody').innerHTML = list.length ? `<div class="h-scroll"><table class="h-table"><thead><tr><th>Bodega</th><th>Departamento</th>${Array.from({length: max}, (_, i) => `<th>${vueltaText(i + 1)}</th>`).join('')}<th>Realizados</th></tr></thead><tbody>` +
+    list.map(h => `<tr data-k="${esc(h.k)}" tabindex="0"><td><b>${HIST_OPEN.has(h.k) ? '▾' : '▸'} ${esc(h.point)}</b></td><td>${esc(h.dep)}</td>${Array.from({length: max}, (_, i) => { const r = h.v[i]; return `<td>${r ? `<span class="${r.status === 'Realizado' ? '' : 'prev'}" title="${esc(r.status)}">${fmtD(r.date)}</span>` : '—'}</td>`; }).join('')}<td><b>${nd(h)}</b></td></tr>` +
+    (HIST_OPEN.has(h.k) ? `<tr class="h-det"><td colspan="${max + 3}"><table class="h-table"><tr><th>Vuelta</th><th>Fecha</th><th>Estado</th><th>Modalidad</th><th>Responsable</th><th>Valorizado inicial</th><th>Valorizado final</th><th>Observación</th></tr>${h.v.map((r, i) => `<tr><td>${vueltaText(i + 1)}</td><td>${fmtD(r.date)}</td><td>${esc(r.status)}</td><td>${modalidad(r) || '—'}</td><td>${esc(r.collaborator)}</td><td>${money(r.vi)}</td><td>${money(r.vf)}</td><td class="obs">${esc(r.note)}</td></tr>`).join('')}</table></td></tr>` : '')).join('') + '</tbody></table></div><p class="h-note">Fecha punteada = programado o pendiente (vuelta prevista). Se aplican los filtros de la pantalla.</p>' : '<p class="muted">No hay inventarios para estos filtros.</p>';
+}
+document.getElementById('hiBody').addEventListener('click', e => { const tr = e.target.closest('tr[data-k]'); if (!tr) return; const k = tr.dataset.k; HIST_OPEN.has(k) ? HIST_OPEN.delete(k) : HIST_OPEN.add(k); renderHistorial(); });
+document.getElementById('avBody').addEventListener('change', e => { if (e.target.id === 'avBy') { AV_SEL = ''; renderAvance(); } else if (e.target.id === 'avSort') renderAvance(); });
+const avPick = e => { if (e.target.closest('[data-clear]')) { AV_SEL = ''; return renderAvance(); } const r = e.target.closest('.av-row'); if (r) { AV_SEL = AV_SEL === r.dataset.nk ? '' : r.dataset.nk; renderAvance(); } };
+document.getElementById('avBody').addEventListener('click', avPick);
+document.getElementById('avBody').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); avPick(e); } });
+document.getElementById('searchBox').addEventListener('input', render);
+document.addEventListener('click', e => { const st = e.target.closest('.st[data-st]'); if (st) { statusEl.value = statusEl.value === st.dataset.st ? ALL : st.dataset.st; render(); } });
+function syncAlertToggle() { const b = document.getElementById('alertToggle'); b.textContent = ALERTS_ON ? '🔔 Ocultar alertas' : '🔔 Mostrar alertas'; }
+document.getElementById('alertToggle').onclick = () => { ALERTS_ON = !ALERTS_ON; try { localStorage.setItem('gantt_alertas', ALERTS_ON ? '1' : '0'); } catch (e) {} syncAlertToggle(); renderAlerts(); };
+syncAlertToggle();
+document.getElementById('clear').addEventListener('click', () => { ALERT_FN = null; ALERT_KEY = ''; document.getElementById('searchBox').value=''; document.getElementById('vueltaFilter').value=''; document.getElementById('modFilter').value=''; MONTHS.clear(); deptEl.value=ALL; dateFromEl.value=''; dateToEl.value=''; noDateEl.checked=false; dateFromEl.disabled=dateToEl.disabled=false; personEl.value=ALL; try { localStorage.removeItem(PERSON_KEY); } catch (e) {} funcEl.value=ALL; volEl.value=ALL; statusEl.value=ALL; fillPoints(); pointEl.value=ALL; render(); });
 </script>
 <datalist id="volOpts"><option value="Bajo"><option value="Medio"><option value="Alto"></datalist>
 </body>
